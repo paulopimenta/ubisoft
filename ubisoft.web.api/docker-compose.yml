@@ -1,0 +1,26 @@
+services:
+  ubisoft-web-api:
+    image: ubisoft-web-api:v1.0
+    container_name: ubisoftwebapi
+    depends_on:
+      - ms-sql-server
+    ports:
+      - "8080:8080"
+    environment:
+      - ASPNETCORE_ENVIRONMENT=Production
+      - ASPNETCORE_URLS=http://0.0.0.0:8080
+
+  ms-sql-server:
+    image: mcr.microsoft.com/mssql/server:2019-latest
+    container_name: sqlserverdb2022
+    ports:
+      - "1460:1433"
+    volumes:
+      - mssql_data:/var/opt/mssql
+
+    environment:
+      - ACCEPT_EULA=Y
+      - MSSQL_SA_PASSWORD=U6150ftTe5tProd
+  
+volumes:
+  mssql_data:
